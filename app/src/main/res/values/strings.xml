@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">DriveSync</string>
+
+    <!-- Navegación -->
+    <string name="nav_pairs">Pares</string>
+    <string name="nav_logs">Historial</string>
+    <string name="nav_accounts">Cuentas</string>
+
+    <!-- Pantallas y acciones globales -->
+    <string name="pairs_title">Carpetas sincronizadas</string>
+    <string name="pairs_sync_all">Sincronizar todo</string>
+    <string name="pairs_add_new">Nuevo par</string>
+    <string name="pairs_sync_now">Sincronizar ahora</string>
+    <string name="pairs_empty_title">Aún no hay pares configurados</string>
+    <string name="pairs_empty_body">Conecta una cuenta de Google y vincula una carpeta del dispositivo con una carpeta de Google Drive.</string>
+    <string name="pairs_edit">Editar par</string>
+    <string name="pairs_delete">Eliminar par</string>
+    <string name="pairs_last_sync_never">Nunca sincronizado</string>
+    <string name="pairs_toggle_enabled">Activar o pausar sincronización</string>
+    <string name="pairs_syncing_now">Sincronizando…</string>
+
+    <!-- Formulario de par -->
+    <string name="editor_title_new">Nuevo par de sincronización</string>
+    <string name="editor_title_edit">Editar par de sincronización</string>
+    <string name="editor_save">Guardar par</string>
+    <string name="editor_cancel">Cancelar</string>
+    <string name="editor_account_section">Cuenta de Google</string>
+    <string name="editor_no_account_hint">Primero agrega una cuenta de Google en la pestaña Cuentas.</string>
+    <string name="editor_pair_name_label">Nombre del par</string>
+    <string name="editor_pair_name_placeholder">Ej. Documentos de trabajo</string>
+    <string name="editor_local_folder_section">Carpeta local (Dispositivo)</string>
+    <string name="editor_pick_local_folder">Seleccionar carpeta del dispositivo</string>
+    <string name="editor_local_not_selected">Ninguna carpeta seleccionada</string>
+    <string name="editor_remote_folder_section">Carpeta remota (Google Drive)</string>
+    <string name="editor_browse_drive">Explorar Google Drive</string>
+    <string name="editor_remote_not_selected">Ninguna carpeta de Drive seleccionada</string>
+    <string name="editor_mode_section">Modo de sincronización</string>
+    <string name="editor_conflict_section">Resolución de conflictos</string>
+    <string name="editor_schedule_section">Programación y restricciones</string>
+    <string name="editor_wifi_only">Solo con Wi-Fi</string>
+    <string name="editor_charging_only">Solo mientras carga</string>
+    <string name="editor_subfolders">Incluir subcarpetas recursivamente</string>
+
+    <!-- Modos de sincronización -->
+    <string name="mode_two_way">Bidireccional</string>
+    <string name="mode_two_way_desc">Replica altas, cambios y eliminaciones en ambos sentidos.</string>
+    <string name="mode_mirror_local_to_drive">Espejo Local → Drive</string>
+    <string name="mode_mirror_local_to_drive_desc">Drive se vuelve una copia exacta de la carpeta local.</string>
+    <string name="mode_mirror_drive_to_local">Espejo Drive → Local</string>
+    <string name="mode_mirror_drive_to_local_desc">La carpeta local se vuelve una copia exacta de Drive.</string>
+    <string name="mode_upload_only">Solo subida (Respaldo)</string>
+    <string name="mode_upload_only_desc">Sube archivos nuevos o modificados sin borrar nada en Drive.</string>
+    <string name="mode_download_only">Solo descarga</string>
+    <string name="mode_download_only_desc">Descarga cambios desde Drive sin eliminar archivos locales.</string>
+
+    <!-- Políticas de conflicto -->
+    <string name="conflict_newest_wins">El más reciente gana</string>
+    <string name="conflict_rename_copy">Conservar ambos (renombrar conflicto)</string>
+    <string name="conflict_local_wins">Priorizar versión local</string>
+    <string name="conflict_remote_wins">Priorizar versión de Drive</string>
+
+    <!-- Intervalos -->
+    <string name="interval_manual">Manual</string>
+    <string name="interval_15m">Cada 15 min</string>
+    <string name="interval_1h">Cada 1 hora</string>
+    <string name="interval_6h">Cada 6 horas</string>
+    <string name="interval_12h">Cada 12 horas</string>
+    <string name="interval_24h">Cada 24 horas</string>
+
+    <!-- Explorador de Drive -->
+    <string name="drive_picker_title">Seleccionar carpeta en Drive</string>
+    <string name="drive_picker_root">Mi unidad</string>
+    <string name="drive_picker_create_folder">Nueva carpeta</string>
+    <string name="drive_picker_select_here">Usar esta carpeta</string>
+    <string name="drive_picker_folder_name">Nombre de la carpeta</string>
+    <string name="drive_picker_empty">No hay subcarpetas en este directorio</string>
+    <string name="drive_picker_up">Subir un nivel</string>
+
+    <!-- Cuentas y autenticación -->
+    <string name="accounts_title">Cuentas de Google</string>
+    <string name="accounts_add">Agregar cuenta de Google</string>
+    <string name="accounts_active_badge">Activa</string>
+    <string name="accounts_set_active">Usar como activa</string>
+    <string name="accounts_authorize_drive">Autorizar Google Drive</string>
+    <string name="accounts_drive_connected">Drive autorizado</string>
+    <string name="accounts_drive_pending">Requiere permiso de Drive</string>
+    <string name="accounts_sign_out">Cerrar sesión</string>
+    <string name="accounts_empty_title">Conecta tu cuenta de Google</string>
+    <string name="accounts_empty_body">Selecciona tu cuenta de Google y autoriza el acceso a Google Drive API. Puedes vincular varias cuentas a la vez.</string>
+    <string name="accounts_scope_title">Alcance de Google Drive</string>
+    <string name="accounts_scope_drive_full">Drive completo (DriveScopes.DRIVE)</string>
+    <string name="accounts_scope_drive_file">Solo archivos creados por la app (DRIVE_FILE)</string>
+    <string name="accounts_global_schedule">Programación global</string>
+
+    <!-- Historial / Logs -->
+    <string name="logs_title">Registro de actividad</string>
+    <string name="logs_clear">Limpiar historial</string>
+    <string name="logs_empty_title">Sin registros todavía</string>
+    <string name="logs_empty_body">Cada sincronización manual o automática registrará aquí archivos subidos, descargados, eliminados y posibles errores.</string>
+    <string name="logs_status_success">Completada</string>
+    <string name="logs_status_partial">Con advertencias</string>
+    <string name="logs_status_error">Error</string>
+    <string name="logs_status_running">En progreso</string>
+
+    <!-- Descripciones de contenido -->
+    <string name="cd_back">Volver</string>
+    <string name="cd_sync_hero">Ilustración de sincronización entre teléfono y Google Drive</string>
+    <string name="cd_account_avatar">Foto de perfil de cuenta de Google</string>
+    <string name="cd_folder_icon">Carpeta</string>
+    <string name="cd_cloud_icon">Google Drive</string>
+    <string name="cd_refresh">Recargar</string>
+</resources>

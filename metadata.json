@@ -1,0 +1,6 @@
+{
+  "name": "DriveSync",
+  "description": "Sincronización nativa de carpetas locales con Google Drive con 5 modos, soporte multicuenta y WorkManager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
