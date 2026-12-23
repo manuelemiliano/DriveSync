@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveSync — Sincronización local con Google Drive para Android</title>
+  <meta name="description" content="Aplicación nativa de Android para sincronizar carpetas locales con Google Drive, desarrollada en Kotlin y Jetpack Compose. Código abierto y 100% privada.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --code-bg: #f1f5f9;
+      --code-text: #1e293b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #1f2937;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.14);
+        --accent: #14b8a6;
+        --accent-soft: rgba(20, 184, 166, 0.12);
+        --code-bg: #1e293b;
+        --code-text: #e2e8f0;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.15em 0.45em;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 32px;
+      font-size: 1.125rem;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      margin-top: 12px;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .card li strong {
+      color: var(--text);
+    }
+
+    /* Sync modes list */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .mode-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .mode-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .mode-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Privacy Box */
+    .privacy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .privacy-lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .privacy-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .privacy-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .privacy-item p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .privacy-meta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+      }
+      .nav-links .hide-sm {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 36px;
+      }
+      .privacy-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </span>
+        <span>DriveSync</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#caracteristicas">Características</a></li>
+        <li class="hide-sm"><a href="#requisitos">Requerimientos</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="badges">
+          <span class="badge">Android 7.0+</span>
+          <span class="badge">Kotlin &amp; Jetpack Compose</span>
+          <span class="badge accent">Licencia MIT · Código Abierto</span>
+        </div>
+        <h1>Sincroniza tus carpetas locales con Google Drive</h1>
+        <p>
+          <strong>DriveSync</strong> es una aplicación nativa de Android diseñada para mantener tus carpetas locales sincronizadas directamente con tu cuenta de Google Drive, sin servidores intermediarios y con control total sobre tus archivos.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            Ver repositorio en GitHub
+          </a>
+          <a class="btn btn-secondary" href="#privacidad">Política de Privacidad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Características -->
+    <section id="caracteristicas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Funcionalidades</span>
+          <h2>5 modos de sincronización</h2>
+          <p>Elige el comportamiento exacto que necesitas para cada par de carpetas entre tu dispositivo Android y Google Drive.</p>
+        </div>
+
+        <div class="modes-grid">
+          <div class="mode-item">
+            <div class="mode-top">
+              <span class="mode-title">Bidireccional</span>
+              <code>TWO_WAY</code>
+            </div>
+            <p>Mantiene sincronizados los cambios en ambas direcciones entre tu dispositivo y Drive.</p>
+          </div>
+
+          <div class="mode-item">
+            <div class="mode-top">
+              <span class="mode-title">Espejo local &rarr; Drive</span>
+              <code>MIRROR_LOCAL_TO_DRIVE</code>
+            </div>
+            <p>Replica exactamente tu carpeta local en Google Drive.</p>
+          </div>
+
+          <div class="mode-item">
+            <div class="mode-top">
+              <span class="mode-title">Espejo Drive &rarr; local</span>
+              <code>MIRROR_DRIVE_TO_LOCAL</code>
+            </div>
+            <p>Replica exactamente la carpeta de Google Drive en tu dispositivo.</p>
+          </div>
+
+          <div class="mode-item">
+            <div class="mode-top">
+              <span class="mode-title">Solo subida</span>
+              <code>UPLOAD_ONLY</code>
+            </div>
+            <p>Sube archivos nuevos o modificados sin borrar archivos existentes en Drive.</p>
+          </div>
+
+          <div class="mode-item">
+            <div class="mode-top">
+              <span class="mode-title">Solo descarga</span>
+              <code>DOWNLOAD_ONLY</code>
+            </div>
+            <p>Descarga archivos nuevos o modificados sin borrar archivos locales.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Resolución de conflictos</h3>
+            <p>Define qué ocurre cuando un archivo cambia en ambos lados:</p>
+            <ul>
+              <li><strong>Más reciente gana:</strong> <code>NEWEST_WINS</code></li>
+              <li><strong>Copia renombrada:</strong> <code>RENAME_CONFLICT_COPY</code></li>
+              <li><strong>Local gana:</strong> <code>LOCAL_WINS</code></li>
+              <li><strong>Remoto gana:</strong> <code>REMOTE_WINS</code></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Sincronización automática</h3>
+            <p>Programación confiable en segundo plano mediante <strong>WorkManager</strong>:</p>
+            <ul>
+              <li>Intervalos configurables: manual, cada 15 min, 1 h, 6 h, 12 h o 24 h.</li>
+              <li>Filtros opcionales de <strong>solo Wi-Fi</strong> y <strong>solo mientras carga</strong>.</li>
+              <li>Opción para incluir o excluir subcarpetas.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Soporte multicuenta</h3>
+            <p>
+              Vincula una o más cuentas de Google mediante <strong>Credential Manager / OAuth 2.0</strong> y selecciona el nivel de permisos deseado (<code>drive</code> o <code>drive.file</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Almacenamiento seguro y registros</h3>
+            <p>
+              Acceso seguro a carpetas locales mediante <strong>Storage Access Framework (SAF)</strong> e historial detallado de eventos y progreso almacenado localmente con <strong>Room</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requerimientos y Disponibilidad -->
+    <section id="requisitos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Requisitos y código fuente</span>
+          <h2>Requerimientos y disponibilidad</h2>
+          <p>Todo lo necesario para usar DriveSync en tu dispositivo o compilarlo directamente desde el repositorio público.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Para usar la app</h3>
+            <ul>
+              <li>Dispositivo con <strong>Android 7.0 (API 24)</strong> o superior (<code>targetSdk 37</code>).</li>
+              <li>Una cuenta de Google con acceso a Google Drive.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Para compilar desde el código fuente</h3>
+            <ul>
+              <li><strong>Android Studio</strong> (compatible con Kotlin y Jetpack Compose) y <strong>JDK 11</strong> o superior.</li>
+              <li>Un <strong>OAuth 2.0 Web Client ID</strong> en Google Cloud Console con la <strong>Google Drive API</strong> habilitada.</li>
+              <li>Archivo <code>.env</code> en la raíz con tu <code>GOOGLE_WEB_CLIENT_ID</code> (usando <code>.env.example</code> como plantilla).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Política de Privacidad -->
+    <section id="privacidad">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Transparencia</span>
+          <h2>Política de Privacidad</h2>
+          <p>Cómo maneja DriveSync tus datos, tus credenciales y la comunicación con Google Drive.</p>
+        </div>
+
+        <div class="privacy-box">
+          <p class="privacy-lead">
+            <strong>DriveSync</strong> respeta tu privacidad. La aplicación funciona únicamente como un puente directo entre las carpetas locales de tu dispositivo Android y <strong>tu propia cuenta de Google Drive</strong>.
+          </p>
+
+          <div class="privacy-grid">
+            <div class="privacy-item">
+              <h3>Sin recolección de datos</h3>
+              <p>DriveSync no recolecta, rastrea, vende ni envía información personal, archivos, metadatos o métricas de uso a servidores de terceros.</p>
+            </div>
+
+            <div class="privacy-item">
+              <h3>Conexión directa</h3>
+              <p>Toda la comunicación de archivos se realiza directamente desde tu dispositivo hacia la API oficial de Google Drive (<code>drive</code> / <code>drive.file</code>) usando tus propias credenciales de Google.</p>
+            </div>
+
+            <div class="privacy-item">
+              <h3>Almacenamiento local</h3>
+              <p>La configuración de pares de carpetas, tokens de sesión y registros de sincronización se guardan exclusivamente en tu dispositivo.</p>
+            </div>
+
+            <div class="privacy-item">
+              <h3>Control total</h3>
+              <p>Puedes revocar el acceso de la aplicación en cualquier momento desde la configuración de tu cuenta de Google o desconectando tu cuenta dentro de la app.</p>
+            </div>
+          </div>
+
+          <div class="privacy-meta">
+            <span>Documento oficial de privacidad de DriveSync</span>
+            <a href="PRIVACY">Ver versión Markdown (PRIVACY)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>DriveSync</strong> &middot; Distribuido bajo la <strong>Licencia MIT</strong>. Código abierto para usar, modificar y distribuir libremente.
+      </div>
+      <div class="footer-links">
+        <a href="#caracteristicas">Características</a>
+        <a href="#requisitos">Requerimientos</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
