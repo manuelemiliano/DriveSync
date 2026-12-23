@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DriveSync — Sincronización local con Google Drive para Android</title>
-  <meta name="description" content="Aplicación nativa de Android para sincronizar carpetas locales con Google Drive, desarrollada en Kotlin y Jetpack Compose. Código abierto y 100% privada.">
+  <meta name="description" content="Aplicación nativa de Android para sincronizar carpetas locales con Google Drive, desarrollada en Kotlin y Jetpack Compose. Código abierto bajo Licencia MIT y 100% privada.">
   <style>
     :root {
       --bg: #f8fafc;
@@ -133,7 +133,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -282,10 +282,6 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 
-    .grid-3 {
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -358,8 +354,8 @@
       color: var(--text-muted);
     }
 
-    /* Privacy Box */
-    .privacy-box {
+    /* Legal Boxes (Privacy & Terms) */
+    .legal-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
@@ -368,38 +364,42 @@
       box-shadow: var(--shadow);
     }
 
-    .privacy-lead {
+    .legal-box.terms {
+      border-top-color: var(--primary);
+    }
+
+    .legal-lead {
       font-size: 1.05rem;
       color: var(--text);
       margin-bottom: 24px;
     }
 
-    .privacy-grid {
+    .legal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
-    .privacy-item {
+    .legal-item {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 20px;
     }
 
-    .privacy-item h3 {
+    .legal-item h3 {
       font-size: 1rem;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text);
     }
 
-    .privacy-item p {
+    .legal-item p {
       font-size: 0.93rem;
       color: var(--text-muted);
     }
 
-    .privacy-meta {
+    .legal-meta {
       margin-top: 24px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
@@ -435,7 +435,7 @@
       gap: 20px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .nav-links {
         gap: 14px;
       }
@@ -445,7 +445,7 @@
       .hero {
         padding: 48px 0 36px;
       }
-      .privacy-box {
+      .legal-box {
         padding: 22px;
       }
     }
@@ -471,7 +471,8 @@
         <li><a href="#caracteristicas">Características</a></li>
         <li class="hide-sm"><a href="#requisitos">Requerimientos</a></li>
         <li><a href="#privacidad">Privacidad</a></li>
-        <li><a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="#condiciones">Condiciones</a></li>
+        <li class="hide-sm"><a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
     </div>
   </header>
@@ -497,6 +498,7 @@
             Ver repositorio en GitHub
           </a>
           <a class="btn btn-secondary" href="#privacidad">Política de Privacidad</a>
+          <a class="btn btn-secondary" href="#condiciones">Condiciones del Servicio</a>
         </div>
       </div>
     </section>
@@ -630,36 +632,80 @@
           <p>Cómo maneja DriveSync tus datos, tus credenciales y la comunicación con Google Drive.</p>
         </div>
 
-        <div class="privacy-box">
-          <p class="privacy-lead">
+        <div class="legal-box">
+          <p class="legal-lead">
             <strong>DriveSync</strong> respeta tu privacidad. La aplicación funciona únicamente como un puente directo entre las carpetas locales de tu dispositivo Android y <strong>tu propia cuenta de Google Drive</strong>.
           </p>
 
-          <div class="privacy-grid">
-            <div class="privacy-item">
+          <div class="legal-grid">
+            <div class="legal-item">
               <h3>Sin recolección de datos</h3>
               <p>DriveSync no recolecta, rastrea, vende ni envía información personal, archivos, metadatos o métricas de uso a servidores de terceros.</p>
             </div>
 
-            <div class="privacy-item">
+            <div class="legal-item">
               <h3>Conexión directa</h3>
               <p>Toda la comunicación de archivos se realiza directamente desde tu dispositivo hacia la API oficial de Google Drive (<code>drive</code> / <code>drive.file</code>) usando tus propias credenciales de Google.</p>
             </div>
 
-            <div class="privacy-item">
+            <div class="legal-item">
               <h3>Almacenamiento local</h3>
               <p>La configuración de pares de carpetas, tokens de sesión y registros de sincronización se guardan exclusivamente en tu dispositivo.</p>
             </div>
 
-            <div class="privacy-item">
+            <div class="legal-item">
               <h3>Control total</h3>
               <p>Puedes revocar el acceso de la aplicación en cualquier momento desde la configuración de tu cuenta de Google o desconectando tu cuenta dentro de la app.</p>
             </div>
           </div>
 
-          <div class="privacy-meta">
+          <div class="legal-meta">
             <span>Documento oficial de privacidad de DriveSync</span>
             <a href="PRIVACY">Ver versión Markdown (PRIVACY)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Condiciones del Servicio -->
+    <section id="condiciones">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Licencia y uso</span>
+          <h2>Condiciones del Servicio</h2>
+          <p>Términos de uso, ausencia de contrato de servicio y alcance de la Licencia MIT.</p>
+        </div>
+
+        <div class="legal-box terms">
+          <p class="legal-lead">
+            <strong>DriveSync</strong> es software libre y de código abierto. <strong>No existen condiciones de servicio particulares ni un contrato</strong> entre el desarrollador y los usuarios: el uso de la aplicación se rige exclusivamente por los términos de la <strong>Licencia MIT</strong>.
+          </p>
+
+          <div class="legal-grid">
+            <div class="legal-item">
+              <h3>Sin contrato ni términos adicionales</h3>
+              <p>DriveSync no es un servicio alojado ni gestiona cuentas propias. Es una herramienta local que se ejecuta directamente en tu dispositivo Android, por lo que no existe relación contractual ni suscripción asociada.</p>
+            </div>
+
+            <div class="legal-item">
+              <h3>Regido por la Licencia MIT</h3>
+              <p>Cualquier persona es libre de usar, copiar, modificar, fusionar, publicar o distribuir esta aplicación, con o sin fines comerciales, únicamente manteniendo el aviso de copyright y el texto de la Licencia MIT.</p>
+            </div>
+
+            <div class="legal-item">
+              <h3>Software «tal cual» (As-Is)</h3>
+              <p>Conforme a la Licencia MIT, el software se entrega «tal cual», sin garantías expresas ni implícitas de ningún tipo, y sin responsabilidad del autor por fallos, interrupciones o pérdida de datos derivados de su uso.</p>
+            </div>
+
+            <div class="legal-item">
+              <h3>Servicios de terceros</h3>
+              <p>La interacción con tu almacenamiento en Google Drive está sujeta exclusivamente a los Términos del Servicio y políticas de Google, sobre los cuales DriveSync no tiene control.</p>
+            </div>
+          </div>
+
+          <div class="legal-meta">
+            <span>Proyecto de código abierto distribuido bajo Licencia MIT</span>
+            <a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">Consultar código fuente en GitHub</a>
           </div>
         </div>
       </div>
@@ -675,6 +721,7 @@
         <a href="#caracteristicas">Características</a>
         <a href="#requisitos">Requerimientos</a>
         <a href="#privacidad">Privacidad</a>
+        <a href="#condiciones">Condiciones</a>
         <a href="https://github.com/manuelemiliano/DriveSync" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
